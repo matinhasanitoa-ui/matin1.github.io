@@ -39,7 +39,7 @@ jobs:
     if: inputs.target == 'web'
     runs-on: ubuntu-latest
     env:
-      PROJECT_PATH: ${{ inputs.project_path }}
+      PROJECT_PATH: ${{ inputs.project_path || 'projects/android-starter' }}
     steps:
       - uses: actions/checkout@v4
       - name: Validate web project
@@ -62,7 +62,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PROJECT_PATH: ${{ inputs.project_path }}
-      GRADLE_TASK: ${{ inputs.gradle_task }}
+      GRADLE_TASK: ${{ inputs.gradle_task || 'assembleDebug' }}
     steps:
       - uses: actions/checkout@v4
       - name: Validate Android project
@@ -94,7 +94,7 @@ jobs:
     if: inputs.target == 'dotnet-windows' || github.event_name == 'push'
     runs-on: windows-latest
     env:
-      DOTNET_PROJECT: ${{ inputs.dotnet_project }}
+      DOTNET_PROJECT: ${{ inputs.dotnet_project || 'projects/windows-starter/MatinDesktop.csproj' }}
     steps:
       - uses: actions/checkout@v4
       - name: Validate .NET project
