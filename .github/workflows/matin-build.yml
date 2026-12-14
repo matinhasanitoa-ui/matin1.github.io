@@ -63,8 +63,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate Android project
         run: |
-          test -f "$PROJECT_PATH/gradlew" || { echo "gradlew not found in project folder"; exit 1; }
           test -f "$PROJECT_PATH/settings.gradle" -o -f "$PROJECT_PATH/settings.gradle.kts" || { echo "Gradle settings file not found"; exit 1; }
+          test -f "$PROJECT_PATH/build.gradle" -o -f "$PROJECT_PATH/build.gradle.kts" || { echo "Root Gradle build file not found"; exit 1; }
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
