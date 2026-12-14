@@ -61,7 +61,7 @@ jobs:
     if: inputs.target == 'android' || github.event_name == 'push'
     runs-on: ubuntu-latest
     env:
-      PROJECT_PATH: ${{ inputs.project_path }}
+      PROJECT_PATH: ${{ inputs.project_path || 'projects/android-starter' }}
       GRADLE_TASK: ${{ inputs.gradle_task || 'assembleDebug' }}
     steps:
       - uses: actions/checkout@v4
@@ -78,15 +78,15 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Build Android package
-        working-directory: ${{ inputs.project_path }}
+        working-directory: ${{ inputs.project_path || 'projects/android-starter' }}
         run: |
           gradle "$GRADLE_TASK" --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: matin-android-build
           path: |
-            ${{ inputs.project_path }}/**/build/outputs/apk/**/*.apk
-            ${{ inputs.project_path }}/**/build/outputs/bundle/**/*.aab
+            ${{ inputs.project_path || 'projects/android-starter' }}/**/build/outputs/apk/**/*.apk
+            ${{ inputs.project_path || 'projects/android-starter' }}/**/build/outputs/bundle/**/*.aab
           if-no-files-found: error
           retention-days: 14
 
