@@ -11,3 +11,5 @@ A minimal Android app used by MATIN CODE STUDIO's cloud build workflow.
 The APK is published as the `matin-android-build` GitHub Actions artifact.
 
 Cloud build runner now uses the checked-in starter path by default.
+
+CI trigger check.
