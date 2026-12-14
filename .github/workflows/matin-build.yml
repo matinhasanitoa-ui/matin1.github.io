@@ -1,5 +1,9 @@
 name: MATIN CODE STUDIO - Build
 on:
+  push:
+    paths:
+      - 'projects/android-starter/**'
+      - 'projects/windows-starter/**'
   workflow_dispatch:
     inputs:
       target:
@@ -10,7 +14,7 @@ on:
       project_path:
         description: Project folder inside the repository
         required: true
-        default: projects/my-app
+        default: projects/android-starter
         type: string
       gradle_task:
         description: Android Gradle task
@@ -20,7 +24,7 @@ on:
       dotnet_project:
         description: Relative path to Windows .csproj file
         required: false
-        default: ''
+        default: projects/windows-starter/MatinDesktop.csproj
         type: string
 
 permissions:
@@ -54,7 +58,7 @@ jobs:
           retention-days: 14
 
   android:
-    if: inputs.target == 'android'
+    if: inputs.target == 'android' || github.event_name == 'push'
     runs-on: ubuntu-latest
     env:
       PROJECT_PATH: ${{ inputs.project_path }}
@@ -87,7 +91,7 @@ jobs:
           retention-days: 14
 
   dotnet-windows:
-    if: inputs.target == 'dotnet-windows'
+    if: inputs.target == 'dotnet-windows' || github.event_name == 'push'
     runs-on: windows-latest
     env:
       DOTNET_PROJECT: ${{ inputs.dotnet_project }}
