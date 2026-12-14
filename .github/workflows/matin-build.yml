@@ -126,6 +126,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: matin-windows-x64-exe
-          path: ${{ env.RUNNER_TEMP }}/matin-windows/MatinDesktop.exe
+          path: ${{ runner.temp }}/matin-windows/MatinDesktop.exe
           if-no-files-found: error
           retention-days: 14
